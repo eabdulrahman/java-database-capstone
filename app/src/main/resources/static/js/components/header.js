@@ -123,3 +123,67 @@
   16. **Render the Header**: Finally, the `renderHeader()` function is called to initialize the header rendering process when the page loads.
 */
    
+function renderHeader(){
+
+    if (window.location.pathname.endsWith("/")) {
+      localStorage.removeItem("userRole");
+      localStorage.removeItem("token");
+    }
+
+    const role = localStorage.getItem("userRole");
+    const token = localStorage.getItem("token");
+
+    headerDiv = document.getElementById("header");
+
+    if ((role === "loggedPatient" || role === "admin" || role === "doctor") && !token) {
+      localStorage.removeItem("userRole");
+      alert("Session expired or invalid login. Please log in again.");
+      window.location.href = "/";
+      return;
+    }
+    const headerContent = "";
+
+    if (role === "admin") {
+      headerContent += `
+        <button id="addDocBtn" class="adminBtn" onclick="openModal('addDoctor')">Add Doctor</button>
+        <a href="#" onclick="logout()">Logout</a>`;
+    } else if(role === "doctor"){
+      headerContent += `
+        <button id="homeBtn" class="homeBtn">Home</button>
+        <a href="#" onclick="logout()">Logout</a>`;
+    } else if(role === "patient"){
+      headerContent += `
+        <button id="loginBtn" class="loginBtn">Login</button>
+        <a href="#" onclick="logout()">Logout</a>`;
+    } else if(role === "loggedPatient"){
+      headerContent += `
+      <a href="#" onclick="homePage()">Home</a>
+      <a href="#" onclick="showAppointment()">Appointments</a>
+      <a href="#" onclick="logout()">Logout</a>`;
+    }
+
+    headerDiv.innerHTML = headerContent;
+    attachHeaderButtonListeners();
+}
+
+/*
+After rendering the header  
+Find buttons by ID  
+Attach 'click' event listeners (e.g. to open a modal or clear storage)
+*/
+
+function logout(){
+  localStorage.removeItem("userRole");
+  localStorage.removeItem("token");
+  window.location.href="/";
+}
+
+function logoutPatient(){
+  localStorage.removeItem("token");
+
+  //Set role back to "patient" 
+  localStorage.setItem("userRole", "patient");
+
+  //Redirect to patient dashboard
+
+}

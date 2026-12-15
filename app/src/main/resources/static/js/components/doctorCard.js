@@ -39,3 +39,84 @@ Import the overlay function for booking appointments from loggedPatient.js
   Append doctor info and action buttons to the car
   Return the complete doctor card element
 */
+
+export function createDoctorCard(doctor){
+  const card = document.createElement("div");
+  card.classList.add("doctor-card");
+
+  const role = localStorage.getItem("userRole");
+
+
+  const infoDiv = document.createElement("div");
+  infoDiv.classList.add("doctor-info");
+
+  const name = document.createElement("h3");
+  name.textContent = doctor.name;
+
+  const specialization = document.createElement("p");
+  specialization.textContent = doctor.specialization;
+
+  const email = document.createElement("p");
+  email.textContent = doctor.email;
+
+  const availability = document.createElement("p");
+  availability.textContent = doctor.textContent;
+
+
+  infoDiv.appendChild(name);
+  infoDiv.appendChild(specialization);
+  infoDiv.appendChild(email);
+  infoDiv.appendChild(availability);
+
+  //Create Button Container. A new <div> to hold buttons like “Delete” or “Book Now”.
+  const actionDiv = document.createElement("div");
+  actionDiv.classList.add("card-actions");
+
+  //Conditionally Add Buttons Based on Role. Add a delete button only for admins.
+  if(role === "admin"){
+    const removeBtn = document.createElement("button");
+    removeBtn.textContent = "Delete";
+    removeBtn.addEventListener("click", async() =>{
+        // 1. Confirm deletion
+        // 2. Get token from localStorage
+        // 3. Call API to delete
+        // 4. On success: remove the card from the DOM
+    });
+  } else if (role === "patient") { //Patient (not logged in):
+    const bookNow = document.createElement("button");
+    bookNow.textContent = "Book Now";
+    bookNow.addEventListener("click", () => {
+      alert("Patient needs to login first.");
+    });
+  } else if (role === "loggedPatient") { // Logged-in Patient:
+    const bookNow = document.createElement("button");
+    bookNow.textContent = "Book Now";
+    bookNow.addEventListener("click", async (e) => {
+      const token = localStorage.getItem("token");
+      const patientData = await getPatientData(token);
+      showBookingOverlay(e, doctor, patientData);
+    });
+  }
+
+  //Allows real booking by calling a function from another module.
+  // Fetches patient data first
+
+  card.appendChild(infoDiv);
+  card.appendChild(actionDiv);
+  
+  return card;
+}
+
+
+/*
+
+
+    This component uses helper functions imported from service files that will be implemented in the next lab:
+
+    deleteDoctor() from: /js/services/doctorServices.js
+    getPatientData() from: /js/services/patientServices.js
+
+    These service modules will handle API interactions and are part of the modular architecture designed for better maintainability and code reuse.
+
+
+*/

@@ -99,3 +99,60 @@ This file defines the Doctor Dashboard interface, allowing doctors to view and m
 
     * Properly close the `<body>` and `<html>` tags to complete the document.
  -->
+
+ <!DOCTYPE html>
+ <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>DoctorDashboard</title>
+        <link rel="icon" type="image/png" th:href="@{/favicon.png}">
+        <link rel="stylesheet" th:href="@{/assets/css/adminDashboard.css}">
+        <link rel="stylesheet" th:href="@{/assets/css/doctorDashboard.css}">
+        <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+
+        <!--Utility files-->
+        <script type="module" src="../js/components/render.js" defer></script>
+        <script type="module" src="../js/components/util.js" defer></script>
+
+        <!--Components-->
+        <script type="module" src="../js/components/header.js" defer></script>
+        <script type="module" src="../js/components/footer.js" defer></script>
+        <script type="module" src="../js/components/patientRows.js" defer></script>
+
+        <!--Services and main login-->
+        <script type="module" src="../js/components/patientServices.js" defer></script>
+        <script type="module" src="../js/components/docotorDashboard.js" defer></script>
+
+    </head>
+
+    <body>
+        <div class="container">
+            <div class="wrapper">
+                <div id="header"></div>
+                
+                <main class="main-content">
+                    <input type="text" id="searchBar" />
+                    <div class="filter-wrapper">
+                        <!--The dropdowns allow filtering doctors by time availability (AM/PM) and specialty.-->
+                        <input type="button" name="today's Appointments" />
+                        <input type="date" id="date-input" />
+                    </div>
+                    <table id="patientTable">
+                        <thead>
+                            <tr>
+                                <th>Patient ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Prescription</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </main>
+                <div id="footer"></div>
+            </div>
+        </div>
+    </body>
+
+ </html>

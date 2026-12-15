@@ -92,3 +92,351 @@ Admin Button (`.adminBtn`)
 
 
 */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; font-family: Arial, sans-serif; }
+
+
+.wrapper {
+    display: flex;
+    flex-direction: column; /* Vertical flex layout */
+    background-image: url('your-background-image.jpg');
+    background-size: cover; /* Cover the entire container */
+    background-position: center;
+    background-repeat: no-repeat;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column; /* Stack content vertically */
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 1200px;
+    padding: 30px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+
+ .button, .adminBtn {
+  display: flex;
+  justify-content: center;
+  border-radius: 5px;
+  background-color: grey;
+  padding: 10px;
+  
+ }
+
+ /* Shared styling for interactive elements */
+.searchBar,
+.filter-select,
+.button,
+.adminBtn {
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+}
+
+/* Search Bar */
+.searchBar {
+    width: 100%;
+    max-width: 320px;
+    border: 1px solid #d1d5db;
+    background-color: #ffffff;
+    color: #333333;
+    outline: none;
+}
+
+.searchBar:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Filter Dropdowns */
+.filter-select {
+    min-width: 150px;
+    border: 1px solid #d1d5db;
+    background-color: #ffffff;
+    color: #374151;
+    cursor: pointer;
+    outline: none;
+}
+
+.filter-select:hover {
+    border-color: #2563eb;
+}
+
+.filter-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* General Buttons */
+.button {
+    border: none;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* Add Doctor / Admin Button */
+.adminBtn {
+    border: none;
+    background-color: #0f766e;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.adminBtn:hover {
+    background-color: #115e59;
+    transform: translateY(-1px);
+}
+
+/* Active and Disabled States */
+.button:active,
+.adminBtn:active {
+    transform: translateY(0);
+}
+
+.button:disabled,
+.adminBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Consistent spacing for controls */
+.searchBar,
+.filter-select,
+.button,
+.adminBtn {
+    margin: 5px;
+}
+
+/* Modal Overlay */
+.modal {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1000;
+
+    /* Center modal content */
+    justify-content: center;
+    align-items: center;
+
+    /* Hidden by default */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    /* Smooth transitions */
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Modal visible state */
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Modal Body */
+#modal-body {
+    background: #ffffff;
+    width: 90%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+
+    transform: translateY(20px) scale(0.98);
+    transition: transform 0.3s ease;
+}
+
+.modal.show #modal-body {
+    transform: translateY(0) scale(1);
+}
+
+/* Close Button */
+.close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.close:hover {
+    color: #60a5fa;
+    transform: rotate(90deg);
+}
+
+/* Modal Form Inputs */
+#modal-body input,
+#modal-body select,
+#modal-body textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 8px 0 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #374151;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Input Focus */
+#modal-body input:focus,
+#modal-body select:focus,
+#modal-body textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Modal Form Labels */
+#modal-body label {
+    display: block;
+    margin-bottom: 5px;
+    color: #374151;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Modal Buttons */
+#modal-body button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.2s ease;
+}
+
+#modal-body button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* Doctor Cards Container */
+#content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 20px;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Individual Doctor Cards */
+.doctor-card {
+    flex: 1 1 260px;
+    max-width: 320px;
+    min-width: 240px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-sizing: border-box;
+}
+
+/* Card Hover Effect */
+.doctor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Doctor Name */
+.doctor-card h3 {
+    color: #1e3a8a;
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+/* Doctor Details */
+.doctor-card p {
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 6px 0;
+}
+
+/* Card Buttons */
+.doctor-card button {
+    margin-top: 12px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.doctor-card button:hover {
+    background: #1d4ed8;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    #content {
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .doctor-card {
+        flex: 1 1 220px;
+        max-width: calc(50% - 10px);
+        min-width: 200px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    #content {
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .doctor-card {
+        flex: 1 1 100%;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+}
