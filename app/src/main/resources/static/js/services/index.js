@@ -56,3 +56,39 @@
     - Log the error to the console
     - Show a generic error message
 */
+
+import {openModal} from "../components/modals.js"
+import {API_BASE_URL} from "../config/config.js"
+
+const ADMIN_API = API_BASE_URL+'/admin';
+const DOCTOR_API = API_BASE_URL+'/doctor/login';
+
+window.onload = function(){
+  const adminBtn = document.getElementById('adminLogin');
+  const doctorBtn = document.getElementById('doctorLogin');
+  if(adminBtn){
+    adminBtn.addEventListener('click', () => {
+      openModal('adminLogin');
+    });
+  } else if(doctorBtn){
+    doctorBtn.addEventListener('click', () => {
+      openModal('doctorLogin');
+    });
+  }
+}
+
+async function adminLoginHandler() {
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+
+  const admin = {username, password};
+
+  fetch(ADMIN_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(admin)
+  });
+}
+
+// Make the adminLoginHandler function accessible globally.
+window.adminLoginHandler = adminLoginHandler;
