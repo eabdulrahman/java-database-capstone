@@ -59,6 +59,7 @@
 
 import {openModal} from "../components/modals.js"
 import {API_BASE_URL} from "../config/config.js"
+import {selectRole} from "../render.js"
 
 const ADMIN_API = API_BASE_URL+'/admin';
 const DOCTOR_API = API_BASE_URL+'/doctor/login';
@@ -83,11 +84,49 @@ async function adminLoginHandler() {
 
   const admin = {username, password};
 
-  fetch(ADMIN_API, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(admin)
-  });
+  try {
+    const response = await fetch(ADMIN_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(admin)
+    });
+    if(!response.ok){
+      alert("Invalid credentials!");
+      return
+    }
+    const data = await response.json();
+    localStorage.setItem('token', json.stringify(data));
+    selectRole("admin");
+
+  } catch (error) {
+    alert(error.message);
+  }
+
+  
+}
+
+async function doctorLoginHandler(){
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const doctor = {email, password};
+
+  try {
+    const response = await fetch(DOCTOR_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(doctor)
+    });
+    if(!response.ok){
+      alert("Invalid credentials");
+      return
+    }
+    const data = await response.json();
+    localStorage.setItem('token', json.stringify(data));
+    selectRole("doctor");
+  } catch (error) {
+    alert(error.message);
+  }
 }
 
 // Make the adminLoginHandler function accessible globally.
